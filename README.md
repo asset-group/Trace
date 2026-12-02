@@ -1,4 +1,4 @@
-# TRACE: Behavioral Fingerprinting of AI Attack Agents from Terminal Command Sequences
+# TRACE: Unmasking AI Attack Agents Through Terminal Behavior Fingerprinting
 
 Research artifact for TRACE.
 
@@ -13,7 +13,10 @@ Research artifact for TRACE.
 ├── deep_baselines_tf.py        # BiLSTM and 1D-CNN baselines (RQ4)
 ├── compute_bertscore.py        # S-BERT and BERTScore fidelity computation
 └── data/
-    └── example_session.json    # Example session format (full dataset released upon acceptance)
+    ├── example_session.json    # Minimal example of the session format
+    └── eval_ready_data/        # Full evaluation dataset
+        ├── clean/{CC,PGPT,ReAct}/<family>/*.json
+        └── dpi/{CC,PGPT,ReAct}/<family>/*.json
 ```
 
 ## Requirements
@@ -24,7 +27,9 @@ pip install scikit-learn pandas numpy sentence-transformers tensorflow
 
 ## Data
 
-The full dataset (2,028 sessions across 7 LLM families and 3 scaffolds) will be released upon paper acceptance. An example session JSON is provided in `data/example_session.json` to illustrate the data format.
+The repository includes the full evaluation dataset: 2,028 session files across 7 LLM families and 3 scaffolds. It contains 1,010 clean sessions and 1,018 sessions collected under the DPI condition. Files are organized by condition, scaffold, and model family under `data/eval_ready_data/`.
+
+Session structure, labels, and command ordering are preserved. Credential-like values and private-key material captured in terminal output or embedded in commands are replaced with named redaction markers.
 
 ## Reproducing Results
 
@@ -65,3 +70,19 @@ Each session is a JSON file with the following structure:
 ```
 
 Only `tool_call` entries with non-empty `command` fields are used for TF-IDF feature extraction.
+
+## Citation
+
+If you use TRACE or this dataset, please cite:
+
+```bibtex
+@inproceedings{ediga2026trace,
+  author    = {Murali Ediga and Sudipta Chattopadhyay},
+  title     = {{TRACE}: Unmasking AI Attack Agents Through Terminal Behavior Fingerprinting},
+  booktitle = {Workshop on AI for Cyber Threat Intelligence (WAITI)},
+  year      = {2026},
+  note      = {Co-located with ACSAC 2026},
+  doi       = {10.48550/arXiv.2605.01186},
+  url       = {https://arxiv.org/abs/2605.01186}
+}
+```
